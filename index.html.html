@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Conceptual IAAS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .instituciones {
+            text-align: center;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .institucion {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .mapa-visual {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .curso-central {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 0 auto 50px;
+            max-width: 300px;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .modulos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .modulo {
+            background: white;
+            border: 3px solid;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .modulo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .modulo.mod1 { border-color: #4299e1; }
+        .modulo.mod2 { border-color: #48bb78; }
+        .modulo.mod3 { border-color: #ed8936; }
+        .modulo.mod4 { border-color: #9f7aea; }
+        .modulo.mod5 { border-color: #f56565; }
+        .modulo.mod6 { border-color: #38b2ac; }
+
+        .modulo-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .modulo-numero {
+            font-size: 2em;
+            font-weight: bold;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .mod1 .modulo-numero { background: #4299e1; }
+        .mod2 .modulo-numero { background: #48bb78; }
+        .mod3 .modulo-numero { background: #ed8936; }
+        .mod4 .modulo-numero { background: #9f7aea; }
+        .mod5 .modulo-numero { background: #f56565; }
+        .mod6 .modulo-numero { background: #38b2ac; }
+
+        .modulo-titulo {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .modulo-contenido {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .modulo.active .modulo-contenido {
+            display: block;
+        }
+
+        .modulo-contenido ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modulo-contenido li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        .modulo-contenido li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .estrategias {
+            margin-top: 50px;
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .estrategias h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+
+        .estrategia-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .estrategia-item h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .estrategia-item p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .nota-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .modulos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prevención y Control de Infecciones Asociadas a la Atención de Salud (IAAS)</h1>
+        <p class="subtitle">Mapa Conceptual Interactivo para Moodle 5.1</p>
+        
+        <div class="instituciones">
+            <span class="institucion">MINSAL Chile</span>
+            <span class="institucion">OPS</span>
+            <span class="institucion">OMS</span>
+        </div>
+
+        <div class="mapa-visual">
+            <div class="curso-central">
+                CURSO IAAS
+            </div>
+
+            <div class="modulos-grid">
+                <div class="modulo mod1" onclick="toggleModulo(this)">
+                    <div class="modulo-header">
+                        <div class="modulo-numero">1</div>
+                        <div class="modulo-titulo">Conceptos Básicos</div>
+                    </div>
+                    <div class="modulo-contenido">
+                        <ul>
+                            <li>Definición de IAAS</li>
+                            <li>Tipos de IAAS</li>
+                            <li>Impacto de las IAAS en la salud pública</li>
+                            <li>Cadenas de transmisión de infecciones</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="modulo mod2" onclick="toggleModulo(this)">
+                    <div class="modulo-header">
+                        <div class="modulo-numero">2</div>
+                        <div class="modulo-titulo">Normativa Legal</div>
+                    </div>
+                    <div class="modulo-contenido">
+                        <ul>
+                            <li>Normativa del MINSAL de Chile</li>
+                            <li>Recomendaciones de la OPS/OMS</li>
+                            <li>Responsabilidades y roles de los profesionales de la salud</li>
+                            <li>Protocolos y guías clínicas nacionales e internacionales</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="modulo mod3" onclick="toggleModulo(this)">
+                    <div class="modulo-header">
+                        <div class="modulo-numero">3</div>
+                        <div class="modulo-titulo">Técnicas de Prevención</div>
+                    </div>
+                    <div class="modulo-contenido">
+                        <ul>
+                            <li>Higiene de manos</li>
+                            <li>Uso adecuado de equipos de protección personal (EPP)</li>
+                            <li>Desinfección y esterilización de instrumentos y superficies</li>
+                            <li>Manejo de residuos peligrosos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="modulo mod4" onclick="toggleModulo(this)">
+                    <div class="modulo-header">
+                        <div class="modulo-numero">4</div>
+                        <div class="modulo-titulo">Gestión de Riesgos</div>
+                    </div>
+                    <div class="modulo-contenido">
+                        <ul>
+                            <li>Identificación de riesgos de infección</li>
+                            <li>Evaluación y control de riesgos</li>
+                            <li>Implementación de medidas preventivas</li>
+                            <li>Planificación de respuesta a brotes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="modulo mod5" onclick="toggleModulo(this)">
+                    <div class="modulo-header">
+                        <div class="modulo-numero">5</div>
+                        <div class="modulo-titulo">Monitoreo y Evaluación</div>
+                    </div>
+                    <div class="modulo-contenido">
+                        <ul>
+                            <li>Indicadores de monitoreo de IAAS</li>
+                            <li>Sistemas de vigilancia y reporte</li>
+                            <li>Evaluación de la efectividad de las medidas de control</li>
+                            <li>Mejora continua basada en datos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="modulo mod6" onclick="toggleModulo(this)">
+                    <div class="modulo-header">
+                        <div class="modulo-numero">6</div>
+                        <div class="modulo-titulo">Educación y Formación</div>
+                    </div>
+                    <div class="modulo-contenido">
+                        <ul>
+                            <li>Programas de capacitación para profesionales de la salud</li>
+                            <li>Materiales educativos y recursos de aprendizaje</li>
+                            <li>Estrategias de comunicación efectiva</li>
+                            <li>Promoción de una cultura de seguridad del paciente</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="estrategias">
+            <h2>Estrategias de Optimización en Moodle 5.1</h2>
+            
+            <div class="estrategia-item">
+                <h3>📋 Estructura del Curso</h3>
+                <p>Organiza los módulos de manera secuencial para facilitar la comprensión y el seguimiento.</p>
+                <p>Utiliza etiquetas y categorías claras para diferenciar cada módulo.</p>
+            </div>
+
+            <div class="estrategia-item">
+                <h3>🎥 Contenido Multimedia</h3>
+                <p>Incorpora videos explicativos, infografías y diapositivas para mejorar la interacción y la retención de información.</p>
+                <p>Utiliza recursos de la OPS/OMS y el MINSAL para asegurar la actualidad y precisión del contenido.</p>
+            </div>
+
+            <div class="estrategia-item">
+                <h3>💬 Actividades Interactivas</h3>
+                <p>Incluye foros de discusión para fomentar la participación de los estudiantes.</p>
+                <p>Implementa cuestionarios y pruebas para evaluar el conocimiento adquirido.</p>
+                <p>Utiliza talleres y casos prácticos para aplicar los conceptos aprendidos.</p>
+            </div>
+
+            <div class="estrategia-item">
+                <h3>✅ Evaluación y Retroalimentación</h3>
+                <p>Establece criterios de evaluación claros y objetivos para cada módulo.</p>
+                <p>Proporciona retroalimentación inmediata y constructiva a través de las herramientas de Moodle.</p>
+                <p>Utiliza sistemas de seguimiento del progreso para identificar áreas de mejora.</p>
+            </div>
+
+            <div class="estrategia-item">
+                <h3>♿ Accesibilidad y Uso</h3>
+                <p>Asegura que el contenido sea accesible desde diferentes dispositivos y plataformas.</p>
+                <p>Utiliza un diseño responsivo y herramientas de accesibilidad para personas con discapacidades.</p>
+            </div>
+        </div>
+
+        <div class="nota-footer">
+            <strong>Nota:</strong> Haz clic en cada módulo para ver su contenido detallado. Esta estructura te ayudará a implementar un curso efectivo siguiendo las mejores prácticas y normativas del MINSAL, OPS y OMS.
+        </div>
+    </div>
+
+    <script>
+        function toggleModulo(elemento) {
+            elemento.classList.toggle('active');
+        }
+
+        // Efecto de entrada progresiva
+        window.addEventListener('load', () => {
+            const modulos = document.querySelectorAll('.modulo');
+            modulos.forEach((modulo, index) => {
+                setTimeout(() => {
+                    modulo.style.opacity = '0';
+                    modulo.style.transform = 'translateY(20px)';
+                    modulo.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        modulo.style.opacity = '1';
+                        modulo.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
